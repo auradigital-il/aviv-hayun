@@ -103,7 +103,7 @@
     const update = () => {
       if (!sel) { go.hidden = true; pickTxt.hidden = false; return; }
       const label = `יום ${DAYS[sel.getDay()]}, ${sel.getDate()} ב${MONTHS[sel.getMonth()]} ${sel.getFullYear()} (${hebLabel(sel)})`;
-      go.href = waUrl(`היי אביב, אנחנו מתחתנים ב${label}, ומתעניינים בחבילת "${pack}". אשמח לבדוק אם התאריך פנוי`);
+      go.href = waUrl(`היי אביב, יש לנו אירוע ב${label}, ואנחנו מתעניינים בחבילת "${pack}". אשמח לבדוק אם התאריך פנוי`);
       go.querySelector("span").textContent = `לבדיקת זמינות ל-${fmtD(sel)}`;
       go.hidden = false; pickTxt.hidden = true;
     };
