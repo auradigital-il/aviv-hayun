@@ -684,18 +684,37 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__burger span{background:#fff}
   .head--row{flex-direction:column;align-items:flex-start}
 }
 
-/* חבילות חתונה */
-.wpack{padding-top:0;overflow:visible}
-.wpack__img{margin:0 -30px 22px;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;aspect-ratio:4/3}
-.wpack__img img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
-.wpack .pack__badge{z-index:2}
-.wpack__list{list-style:none;padding:0;margin:4px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
-.wpack__list li{font-size:14px;padding:5px 12px;border-radius:99px;background:var(--blush);color:var(--plum)}
-.pack--hi .wpack__list li{background:rgba(255,255,255,.12);color:#fff}
-.wpack .pack__price{font-family:var(--serif-en)!important;font-size:30px!important;direction:ltr;text-align:right}
+/* חבילות חתונה, בסגנון הגרפיקות שלה */
+.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin-inline:auto;align-items:start}
+.wcard{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#5b1a42 0%,#3f0f2d 100%);color:#fff;box-shadow:0 30px 60px -40px rgba(63,15,45,.8)}
+.wcard::after{content:"";position:absolute;inset:10px;border:1px solid rgba(216,167,189,.55);border-radius:16px;pointer-events:none;z-index:3}
+.wcard__img{position:relative}
+.wcard__img img{display:block;width:100%;height:auto}
+.wcard__img::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,rgba(91,26,66,0) 0%,rgba(91,26,66,.75) 60%,#5b1a42 100%)}
+.wcard__body{position:relative;z-index:2;margin-top:-46px;padding:0 26px 30px;text-align:center}
+.wcard__en{margin:0;font-family:var(--serif-en);font-size:clamp(25px,2.4vw,34px);white-space:nowrap;line-height:1.05;color:#fff;direction:ltr;text-shadow:0 2px 18px rgba(40,8,30,.5)}
+.wcard__brand{display:flex;align-items:center;gap:12px;margin:10px 0 14px;direction:ltr}
+.wcard__brand::before,.wcard__brand::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.35)}
+.wcard__brand span{font-family:var(--serif-en);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.wcard h3{margin:0 0 6px;font-family:var(--serif-he);font-weight:400;font-size:28px;color:#fff}
+.wcard__time{margin:0 0 20px;font-size:14.5px;color:rgba(255,255,255,.75)}
+.wcard__price{position:relative;margin:0 auto 22px;max-width:270px;padding:12px 16px 10px;border-radius:12px;background:linear-gradient(135deg,#f6e6ed 0%,#fcf7f4 45%,#e8c3d3 100%);color:var(--plum);box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.wcard__price span{display:block;font-size:14px;color:var(--plum-2)}
+.wcard__price b{display:block;font-family:var(--serif-en);font-weight:500;font-size:44px;line-height:1.05;direction:ltr}
+.wcard__price small{font-size:.6em}
+.wcard__badge{position:absolute;top:-14px;inset-inline-start:-10px;transform:rotate(-4deg);background:var(--rose);color:var(--plum);font-weight:600;font-size:13px;padding:5px 14px;border-radius:99px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.wcard__feats{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.wcard__feats li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 4px;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.88)}
+.wcard__feats li+li{border-inline-start:1px solid rgba(255,255,255,.22)}
+.wcard__feats svg{width:24px;height:24px;fill:none;stroke:var(--rose);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wcard__cta{justify-content:center;width:100%}
+.wcard--hi{transform:translateY(-12px)}
+.wcard--hi .wcard__price{background:linear-gradient(135deg,#fff 0%,#f6e6ed 50%,#d8a7bd 100%)}
+@media (max-width:900px){.wcards{grid-template-columns:1fr;max-width:460px}.wcard--hi{transform:none}}
 @media (max-width:640px){
-  .wpack{padding-top:0}
-  .wpack__img{margin:0 -20px 16px;aspect-ratio:16/10}
-  .wpack__list{margin:0 0 6px}
-  .wpack .pack__price{font-size:26px!important}
+  .wcards{gap:18px}
+  .wcard__body{margin-top:-40px;padding:0 20px 24px}
+  .wcard__en{font-size:31px}
+  .wcard h3{font-size:25px}
+  .wcard__price b{font-size:40px}
 }
