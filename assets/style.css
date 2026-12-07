@@ -932,3 +932,8 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 .art__text,.art-hero__grid>div{min-width:0}
 @media (max-width:900px){.art__body,.art-hero__grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.art__table table{min-width:0;font-size:14.5px}.art__table th,.art__table td{padding:12px 10px}}
+
+/* הלוגו ליד השם נעלם בגלילה */
+.nav__mark{transition:opacity .25s,width .25s,margin .25s}
+.nav.is-scrolled .nav__mark{opacity:0;width:0;margin:0;pointer-events:none}
+.nav.is-scrolled .nav__logo{gap:0}
