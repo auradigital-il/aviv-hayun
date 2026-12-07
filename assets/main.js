@@ -49,6 +49,7 @@
   /* ---------- לוח שנה לבדיקת תאריך לחתונה ---------- */
   const wcal = document.querySelector(".wcal");
   if (wcal) {
+    const BOOKED = new Set(window.AVIV_BOOKED || []);
     const MONTHS = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
     const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
     const grid = wcal.querySelector(".wcal__grid"), monthEl = wcal.querySelector(".wcal__month");
@@ -124,7 +125,10 @@
         if (hol) { aria += `, ${hol[0]}`; b.title = hol[0]; b.classList.add(hol[1] ? "is-hol" : "is-day"); if (!hols.some(h => h[0] === hol[0])) hols.push([hol[0], d, hol[1]]); }
         if (sat) { aria += ", שבת"; b.classList.add("is-sat"); }
         b.setAttribute("aria-label", aria);
-        if (date < today || sat || (hol && hol[1])) b.disabled = true;
+        const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const booked = BOOKED.has(iso) && date >= today && !sat && !(hol && hol[1]);
+        if (booked) { b.classList.add("is-booked"); b.title = "תפוס"; aria += ", תפוס"; b.setAttribute("aria-label", aria); b.querySelector("small").textContent = "תפוס"; }
+        if (date < today || sat || (hol && hol[1]) || booked) b.disabled = true;
         if (+date === +today) b.classList.add("is-today");
         if (sel && +date === +sel) { b.classList.add("is-sel"); b.setAttribute("aria-pressed", "true"); }
         b.addEventListener("click", () => { sel = date; render(); update(); });
@@ -151,6 +155,22 @@
     }));
     render(); update();
   }
+
+
+  /* ---------- מדידה: פיקסל של מטא ולחיצות על וואטסאפ ---------- */
+  const PIXEL = (window.AVIV_PIXEL_ID || "").trim();
+  if (PIXEL) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", PIXEL); fbq("track", "PageView");
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href*="wa.me/"]');
+    if (!a) return;
+    const where = a.closest("[data-ctx]")?.dataset.ctx || a.dataset.wa || document.body.dataset.page;
+    const label = a.dataset.pack || a.dataset.dest || (a.classList.contains("fab") ? "כפתור צף" : a.classList.contains("wcal__go") ? "לוח שנה" : a.textContent.trim().slice(0, 40));
+    if (window.fbq) fbq("track", "Contact", { content_category: where, content_name: label });
+    if (window.gtag) gtag("event", "whatsapp_click", { where, label });
+  }, true);
 
   /* ---------- נתוני הסרטונים ---------- */
   const V = {

@@ -783,3 +783,34 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__burger span{background:#fff}
 .wcal__intro{text-align:center}
 .wcal__intro .script{text-align:center;display:block;width:100%}
 .wcal__packs{justify-content:center}
+
+/* הלוגו AH */
+.nav__logo{display:inline-flex;align-items:center;gap:10px}
+.nav__mark{height:38px;width:auto;display:block}
+body[data-page="ugc"] .nav:not(.is-scrolled) .nav__mark{filter:brightness(0) invert(1)}
+.foot__logo img{display:block;width:120px;height:auto;opacity:.95}
+@media (max-width:640px){.nav__mark{height:32px}.foot__logo{display:flex;justify-content:center}.foot__logo img{width:104px}}
+.nav__logo .nav__name{font-style:normal;color:inherit}
+.nav__logo .nav__name span{font-style:italic;color:var(--plum-3)}
+body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name{color:#fff}
+body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:var(--rose)}
+
+/* דף הצהרת נגישות */
+.legal{padding-top:130px}
+.legal__wrap{max-width:760px}
+.legal h1{margin:0 0 6px}
+.legal__date{color:var(--muted);font-size:14px;margin:0 0 30px}
+.legal h2{font-family:var(--serif-he);font-weight:400;font-size:26px;color:var(--plum);margin:34px 0 10px}
+.legal p,.legal li{font-size:16.5px;line-height:1.8}
+.legal ul{padding-inline-start:20px;margin:0 0 10px}
+.legal a{color:var(--plum-2);text-decoration:underline}
+.a11y-link{display:block;margin-top:12px;text-align:center;font-size:14px;color:var(--plum-2);text-decoration:underline}
+@media (max-width:640px){.legal{padding-top:100px}.legal h2{font-size:23px}}
+
+.wcal__grid button.is-booked{background:#f1e4ea;color:#a78c9b;text-decoration:none}
+.wcal__grid button.is-booked small{color:var(--plum-2);font-weight:600;opacity:1}
+
+/* בלי כוכבים: נקודה עדינה בפס המותגים ומספרים בסיבות */
+.marquee i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rose);opacity:.7;font-size:0}
+.why__ic{font-family:var(--serif-en);font-size:17px;letter-spacing:.02em}
+.wcal__go[hidden],.wcal__pick[hidden]{display:none!important}
