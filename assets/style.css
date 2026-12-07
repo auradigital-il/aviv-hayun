@@ -754,3 +754,28 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__burger span{background:#fff}
   .wcal__packs button{font-size:14px;padding:8px 13px}
   .wcal__dow,.wcal__grid{gap:4px}
 }
+
+/* לוח עברי, שבתות וחגים */
+.wcal__mwrap{display:flex;flex-direction:column;line-height:1.15}
+.wcal__heb{font-size:13px;color:var(--plum-3)}
+.wcal__grid button{aspect-ratio:auto;min-height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0;position:relative}
+.wcal__grid button b{font-weight:500;font-size:15px;line-height:1.1}
+.wcal__grid button small{font-size:10.5px;line-height:1;color:var(--plum-3);opacity:.85}
+.wcal__grid button.is-sel small{color:#f6e6ed}
+.wcal__grid button.is-sat:disabled,.wcal__grid button.is-hol:disabled{background:repeating-linear-gradient(135deg,#f6e6ed 0 4px,#fbf1f5 4px 8px);text-decoration:none;color:#b39aa8}
+.wcal__grid button:disabled small{opacity:.6}
+.wcal__grid button.is-day::after{content:"";position:absolute;top:5px;inset-inline-end:6px;width:5px;height:5px;border-radius:50%;background:var(--rose)}
+.wcal__hols{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 0;min-height:0}
+.wcal__hols:empty{display:none}
+.wcal__hols span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:var(--blush);color:var(--plum)}
+.wcal__hols span.off{background:#efe3e9;color:#8d6f80;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.2)}
+.wcal__legend{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.wcal__legend .lg-off{width:16px;height:16px;border-radius:5px;background:repeating-linear-gradient(135deg,#f6e6ed 0 3px,#fbf1f5 3px 6px);border:1px solid #ecd8e2}
+@media (max-width:640px){.wcal__grid button{min-height:44px;border-radius:10px}.wcal__grid button b{font-size:14px}.wcal__grid button small{font-size:9.5px}}
+
+/* חבילות חתונה: הגרפיקות המקוריות בצבעים שלנו */
+.wposters{align-items:start}
+.wposter{margin:0;display:flex;flex-direction:column;gap:14px}
+.wposter img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 30px 60px -38px rgba(63,15,45,.75)}
+.wposter__cta{justify-content:center}
+@media (max-width:640px){.wposters{gap:34px}}

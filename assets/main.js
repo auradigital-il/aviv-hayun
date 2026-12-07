@@ -57,9 +57,52 @@
     let view = new Date(today.getFullYear(), today.getMonth(), 1), sel = null;
     let pack = wcal.querySelector(".wcal__packs .is-on").dataset.p;
     const fmtD = d => `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
+    /* לוח עברי: הדפדפן מחשב לבד כל שנה, כולל שנים מעוברות */
+    const hebParts = new Intl.DateTimeFormat("en-u-ca-hebrew", { day: "numeric", month: "long" });
+    const hebMonthHe = new Intl.DateTimeFormat("he-u-ca-hebrew", { month: "long" });
+    const heb = d => { const p = hebParts.formatToParts(d); return { day: +p.find(x => x.type === "day").value, m: p.find(x => x.type === "month").value }; };
+    const gem = n => {
+      if (n === 15) return "ט״ו"; if (n === 16) return "ט״ז";
+      const t = ["", "י", "כ", "ל"][Math.floor(n / 10)], u = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"][n % 10], w = t + u;
+      return w.length > 1 ? w.slice(0, -1) + "״" + w.slice(-1) : w + "׳";
+    };
+    const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const is = (d, m, day) => { const h = heb(d); return h.m === m && h.day === day; };
+    /* חג: [שם, חסום לחתונות?] */
+    const holiday = d => {
+      const h = heb(d), m = h.m, x = h.day, dow = d.getDay();
+      if (m === "Tishri") {
+        if (x === 1 || x === 2) return ["ראש השנה", 1];
+        if (x === 10) return ["יום כיפור", 1];
+        if (x === 15) return ["סוכות", 1];
+        if (x > 15 && x < 21) return ["חול המועד סוכות", 1];
+        if (x === 21) return ["הושענא רבה", 1];
+        if (x === 22) return ["שמחת תורה", 1];
+      }
+      if (m === "Nisan") {
+        if (x === 15) return ["פסח", 1];
+        if (x > 15 && x < 21) return ["חול המועד פסח", 1];
+        if (x === 21) return ["שביעי של פסח", 1];
+      }
+      if (m === "Sivan" && x === 6) return ["שבועות", 1];
+      if (m === "Av" && (x === 9 && dow !== 6 || x === 10 && dow === 0)) return ["תשעה באב", 1];
+      if (m === "Av" && x === 15) return ["ט״ו באב", 0];
+      if (m === "Shevat" && x === 15) return ["ט״ו בשבט", 0];
+      if (m === "Iyar" && x === 18) return ["ל״ג בעומר", 0];
+      if ((m === "Adar" || m === "Adar II") && x === 14) return ["פורים", 0];
+      for (let i = 0; i < 8; i++) if (is(addD(d, -i), "Kislev", 25)) return ["חנוכה", 0];
+      if (m === "Iyar" && x >= 3 && x <= 6) {
+        let a = new Date(d); while (!is(a, "Iyar", 5)) a = addD(a, is(a, "Iyar", 6) ? -1 : 1);
+        const ad = a.getDay(), yh = ad === 5 ? addD(a, -1) : ad === 6 ? addD(a, -2) : ad === 1 ? addD(a, 1) : a;
+        if (+d === +yh) return ["יום העצמאות", 0];
+        if (+d === +addD(yh, -1)) return ["יום הזיכרון", 0];
+      }
+      return null;
+    };
+    const hebLabel = d => `${gem(heb(d).day)} ב${hebMonthHe.format(d)}`;
     const update = () => {
       if (!sel) { go.hidden = true; pickTxt.hidden = false; return; }
-      const label = `יום ${DAYS[sel.getDay()]}, ${sel.getDate()} ב${MONTHS[sel.getMonth()]} ${sel.getFullYear()}`;
+      const label = `יום ${DAYS[sel.getDay()]}, ${sel.getDate()} ב${MONTHS[sel.getMonth()]} ${sel.getFullYear()} (${hebLabel(sel)})`;
       go.href = waUrl(`היי אביב, אנחנו מתחתנים ב${label}, ומתעניינים בחבילת "${pack}". אשמח לבדוק אם התאריך פנוי`);
       go.querySelector("span").textContent = `לבדיקת זמינות ל-${fmtD(sel)}`;
       go.hidden = false; pickTxt.hidden = true;
@@ -70,18 +113,26 @@
       grid.innerHTML = "";
       for (let i = 0; i < view.getDay(); i++) grid.appendChild(document.createElement("span"));
       const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      const hols = [];
       for (let d = 1; d <= n; d++) {
         const date = new Date(view.getFullYear(), view.getMonth(), d);
         const b = document.createElement("button");
-        b.type = "button"; b.textContent = d;
-        b.setAttribute("aria-label", `${d} ב${MONTHS[view.getMonth()]}`);
-        if (date < today) b.disabled = true;
-        if (date.getDay() === 6) b.classList.add("is-sat");
+        b.type = "button";
+        const hol = holiday(date), sat = date.getDay() === 6;
+        b.innerHTML = `<b>${d}</b><small>${gem(heb(date).day)}</small>`;
+        let aria = `${d} ב${MONTHS[view.getMonth()]}, ${hebLabel(date)}`;
+        if (hol) { aria += `, ${hol[0]}`; b.title = hol[0]; b.classList.add(hol[1] ? "is-hol" : "is-day"); if (!hols.some(h => h[0] === hol[0])) hols.push([hol[0], d, hol[1]]); }
+        if (sat) { aria += ", שבת"; b.classList.add("is-sat"); }
+        b.setAttribute("aria-label", aria);
+        if (date < today || sat || (hol && hol[1])) b.disabled = true;
         if (+date === +today) b.classList.add("is-today");
         if (sel && +date === +sel) { b.classList.add("is-sel"); b.setAttribute("aria-pressed", "true"); }
         b.addEventListener("click", () => { sel = date; render(); update(); });
         grid.appendChild(b);
       }
+      const hm = new Set([hebMonthHe.format(view), hebMonthHe.format(new Date(view.getFullYear(), view.getMonth(), n))]);
+      wcal.querySelector(".wcal__heb").textContent = [...hm].join("–");
+      wcal.querySelector(".wcal__hols").innerHTML = hols.map(h => `<span class="${h[2] ? "off" : ""}">${h[0]} · ${h[1]}.${view.getMonth() + 1}</span>`).join("");
     };
     wcal.querySelectorAll(".wcal__nav").forEach(b => b.addEventListener("click", () => {
       view = new Date(view.getFullYear(), view.getMonth() + +b.dataset.step, 1); render();
