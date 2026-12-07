@@ -510,7 +510,8 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__burger span{background:#fff}
   .head__sub{font-size:16px}
   .script{font-size:21px}
   .hero--center .eyebrow{display:none}
-  .hero--center{padding:96px 0 40px}
+  .hero--center{padding:84px 0 40px}
+  .hero--center .hero__visual{margin-top:10px}
   .hero--center .hero__lead{margin-top:24px;font-size:29px}
   .hero--center .hero__ctas{flex-direction:column;align-items:stretch;width:100%;max-width:320px;gap:10px}
   .hero--center .hero__ctas .btn{justify-content:center}
