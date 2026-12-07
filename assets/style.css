@@ -933,7 +933,10 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 @media (max-width:900px){.art__body,.art-hero__grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.art__table table{min-width:0;font-size:14.5px}.art__table th,.art__table td{padding:12px 10px}}
 
-/* הלוגו ליד השם נעלם בגלילה */
-.nav__mark{transition:opacity .25s,width .25s,margin .25s}
-.nav.is-scrolled .nav__mark{opacity:0;width:0;margin:0;pointer-events:none}
-.nav.is-scrolled .nav__logo{gap:0}
+
+/* רשת סטוריז של מותגים */
+.swork{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.swork__item{margin:0}
+.swork__item img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block;box-shadow:0 30px 60px -40px rgba(91,26,66,.55)}
+.swork__item figcaption{text-align:center;margin-top:12px;font-size:15px;color:var(--plum);font-weight:600}
+@media (max-width:900px){.swork{grid-template-columns:repeat(2,1fr);gap:14px}}
