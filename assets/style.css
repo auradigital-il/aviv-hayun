@@ -779,3 +779,7 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__burger span{background:#fff}
 .wposter img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 30px 60px -38px rgba(63,15,45,.75)}
 .wposter__cta{justify-content:center}
 @media (max-width:640px){.wposters{gap:34px}}
+/* כותרת הלוח במרכז */
+.wcal__intro{text-align:center}
+.wcal__intro .script{text-align:center;display:block;width:100%}
+.wcal__packs{justify-content:center}
