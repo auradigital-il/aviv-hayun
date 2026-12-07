@@ -314,6 +314,12 @@
     nav.classList.toggle("is-scrolled", y > 30);
     const cTop = contact.getBoundingClientRect().top;
     fab.classList.toggle("is-on", y > innerHeight * .8 && cTop > innerHeight * .6);
+    /* כפתור הנגישות עולה מעל התחתית כדי לא להסתיר את הקישורים */
+    const ab = document.getElementById("a11yBtn"), ft = document.querySelector(".foot");
+    if (ab && ft) {
+      const lift = innerHeight - ft.getBoundingClientRect().top + 16;
+      ab.style.bottom = lift > 80 ? `${lift}px` : "";
+    }
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
