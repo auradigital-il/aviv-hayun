@@ -954,3 +954,9 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 .foot__logo{flex-basis:100%;display:flex;justify-content:center}
 .foot__nav{flex-basis:100%;justify-content:center;flex-wrap:wrap}
 @media (max-width:640px){.foot{align-items:center}.foot__logo,.foot__nav{align-self:stretch;width:100%}}
+
+/* בטלפון: השם במרכז הפס העליון */
+@media (max-width:900px){
+  .nav__inner{position:relative}
+  .nav__logo{position:absolute;left:50%;transform:translateX(-50%);margin:0}
+}
