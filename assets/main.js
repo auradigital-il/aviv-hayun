@@ -68,7 +68,8 @@
 
   document.querySelectorAll(".reels[data-group]").forEach(box => {
     const list = V[box.dataset.group] || [];
-    const limit = +box.dataset.limit || list.length;
+    const isPhone = matchMedia("(max-width:640px)").matches;
+    const limit = isPhone ? (list.length > 5 ? 4 : list.length) : (+box.dataset.limit || list.length);
     list.forEach((v, i) => { const el = reelEl(v); if (i >= limit) el.hidden = true; box.appendChild(el); });
     if (list.length > limit) {
       const more = document.createElement("button");
@@ -82,6 +83,20 @@
       box.appendChild(more);
     }
   });
+
+  /* ---------- בטלפון: פחות המלצות, עם כפתור "עוד" ---------- */
+  if (matchMedia("(max-width:640px)").matches) {
+    document.querySelectorAll("[data-more-m]").forEach(box => {
+      const n = +box.dataset.moreM, items = [...box.children];
+      if (items.length <= n) return;
+      items.slice(n).forEach(i => i.hidden = true);
+      const more = document.createElement("button");
+      more.className = "btn btn--ghost more-btn";
+      more.textContent = `לעוד ${items.length - n} המלצות`;
+      more.addEventListener("click", () => { items.forEach(i => i.hidden = false); more.remove(); });
+      box.after(more);
+    });
+  }
 
   /* ---------- נגן במסך מלא ---------- */
   const lb = document.getElementById("lb"), lbv = document.getElementById("lbv"), lbc = document.getElementById("lbc");
