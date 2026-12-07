@@ -948,3 +948,9 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 .foot__copy{flex-basis:100%;text-align:center;margin:4px 0 0}
 .foot__credit{text-align:center!important}
 @media (max-width:640px){.foot__legal,.foot__copy,.foot__credit{align-self:stretch;width:100%}}
+
+/* תחתית: הלוגו והתפריט במרכז */
+.foot{justify-content:center}
+.foot__logo{flex-basis:100%;display:flex;justify-content:center}
+.foot__nav{flex-basis:100%;justify-content:center;flex-wrap:wrap}
+@media (max-width:640px){.foot{align-items:center}.foot__logo,.foot__nav{align-self:stretch;width:100%}}
