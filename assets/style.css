@@ -689,9 +689,9 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__burger span{background:#fff}
 .wcard{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#5b1a42 0%,#3f0f2d 100%);color:#fff;box-shadow:0 30px 60px -40px rgba(63,15,45,.8)}
 .wcard::after{content:"";position:absolute;inset:10px;border:1px solid rgba(216,167,189,.55);border-radius:16px;pointer-events:none;z-index:3}
 .wcard__img{position:relative}
-.wcard__img img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
-.wcard__img::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,rgba(91,26,66,0) 0%,rgba(91,26,66,.55) 45%,rgba(91,26,66,.92) 80%,#5b1a42 100%)}
-.wcard__body{position:relative;z-index:2;margin-top:-96px;padding:0 26px 30px;text-align:center}
+.wcard__img img{display:block;width:100%;height:auto}
+.wcard__img::after{content:"";position:absolute;inset:auto 0 0;height:15%;background:linear-gradient(180deg,rgba(91,26,66,0) 0%,rgba(91,26,66,.7) 60%,#5b1a42 100%)}
+.wcard__body{position:relative;z-index:2;margin-top:-14px;padding:0 26px 30px;text-align:center}
 .wcard__en{margin:0;font-family:var(--serif-en);font-size:clamp(25px,2.4vw,34px);white-space:nowrap;line-height:1.05;color:#fff;direction:ltr;text-shadow:0 2px 18px rgba(40,8,30,.5)}
 .wcard__brand{display:flex;align-items:center;gap:12px;margin:10px 0 14px;direction:ltr}
 .wcard__brand::before,.wcard__brand::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.35)}
@@ -714,10 +714,43 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__burger span{background:#fff}
 @media (max-width:900px){.wcards{grid-template-columns:1fr;max-width:460px}.wcard--hi{transform:none}}
 @media (max-width:640px){
   .wcards{gap:18px}
-  .wcard__body{margin-top:-84px;padding:0 20px 24px}
+  .wcard__body{margin-top:-10px;padding:0 20px 24px}
   .wcard__en{font-size:min(8vw,31px)}
   .wcard__brand span{letter-spacing:.2em;font-size:9.5px;white-space:nowrap}
   .wcard__feats li{font-size:12px}
   .wcard h3{font-size:25px}
   .wcard__price b{font-size:40px}
+}
+
+/* לוח שנה לבדיקת תאריך */
+.wcal{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;max-width:980px;margin:64px auto 0;padding:40px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -45px rgba(91,26,66,.55);scroll-margin-top:90px}
+.wcal__intro h3{margin:0 0 8px;font-family:var(--serif-he);font-weight:400;font-size:36px;color:var(--plum)}
+.wcal__intro>p:not(.script){color:var(--muted);margin:0 0 22px}
+.wcal__packs{display:flex;flex-wrap:wrap;gap:8px}
+.wcal__packs button{font:inherit;font-size:15px;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--cream);color:var(--plum);cursor:pointer;transition:.2s}
+.wcal__packs button.is-on{background:var(--plum);border-color:var(--plum);color:#fff}
+.wcal__box{text-align:center}
+.wcal__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.wcal__month{font-family:var(--serif-he);font-weight:400;font-size:24px;color:var(--plum)}
+.wcal__nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--plum);font-size:22px;line-height:1;cursor:pointer}
+.wcal__nav:disabled{opacity:.3;cursor:default}
+.wcal__dow,.wcal__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wcal__dow span{font-size:13px;color:var(--muted);padding-bottom:4px}
+.wcal__grid button{aspect-ratio:1;border:0;border-radius:50%;background:transparent;font:inherit;font-size:15px;color:var(--ink,#2a1a24);cursor:pointer;transition:.15s}
+.wcal__grid button:hover:not(:disabled){background:var(--blush)}
+.wcal__grid button.is-sat{color:var(--plum-3)}
+.wcal__grid button.is-today{box-shadow:inset 0 0 0 1px var(--rose)}
+.wcal__grid button.is-sel{background:var(--plum);color:#fff}
+.wcal__grid button:disabled{color:#cbbcc4;cursor:default;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.12)}
+.wcal__pick{margin:16px 0 0;font-size:14px;color:var(--muted)}
+.wcal__go{margin-top:16px;width:100%;justify-content:center;animation:wcalIn .35s ease}
+@keyframes wcalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.wcal{grid-template-columns:1fr;gap:24px;max-width:460px}}
+@media (max-width:640px){
+  .wcal{margin-top:40px;padding:24px 18px;border-radius:20px}
+  .wcal__intro{text-align:center}
+  .wcal__intro h3{font-size:30px}
+  .wcal__packs{justify-content:center}
+  .wcal__packs button{font-size:14px;padding:8px 13px}
+  .wcal__dow,.wcal__grid{gap:4px}
 }

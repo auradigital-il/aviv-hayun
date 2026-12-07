@@ -45,6 +45,62 @@
     setCtx();
   }
 
+
+  /* ---------- לוח שנה לבדיקת תאריך לחתונה ---------- */
+  const wcal = document.querySelector(".wcal");
+  if (wcal) {
+    const MONTHS = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+    const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+    const grid = wcal.querySelector(".wcal__grid"), monthEl = wcal.querySelector(".wcal__month");
+    const go = wcal.querySelector(".wcal__go"), pickTxt = wcal.querySelector(".wcal__pick");
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let view = new Date(today.getFullYear(), today.getMonth(), 1), sel = null;
+    let pack = wcal.querySelector(".wcal__packs .is-on").dataset.p;
+    const fmtD = d => `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
+    const update = () => {
+      if (!sel) { go.hidden = true; pickTxt.hidden = false; return; }
+      const label = `יום ${DAYS[sel.getDay()]}, ${sel.getDate()} ב${MONTHS[sel.getMonth()]} ${sel.getFullYear()}`;
+      go.href = waUrl(`היי אביב, אנחנו מתחתנים ב${label}, ומתעניינים בחבילת "${pack}". אשמח לבדוק אם התאריך פנוי`);
+      go.querySelector("span").textContent = `לבדיקת זמינות ל-${fmtD(sel)}`;
+      go.hidden = false; pickTxt.hidden = true;
+    };
+    const render = () => {
+      monthEl.textContent = `${MONTHS[view.getMonth()]} ${view.getFullYear()}`;
+      wcal.querySelector('[data-step="-1"]').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+      grid.innerHTML = "";
+      for (let i = 0; i < view.getDay(); i++) grid.appendChild(document.createElement("span"));
+      const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (let d = 1; d <= n; d++) {
+        const date = new Date(view.getFullYear(), view.getMonth(), d);
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = d;
+        b.setAttribute("aria-label", `${d} ב${MONTHS[view.getMonth()]}`);
+        if (date < today) b.disabled = true;
+        if (date.getDay() === 6) b.classList.add("is-sat");
+        if (+date === +today) b.classList.add("is-today");
+        if (sel && +date === +sel) { b.classList.add("is-sel"); b.setAttribute("aria-pressed", "true"); }
+        b.addEventListener("click", () => { sel = date; render(); update(); });
+        grid.appendChild(b);
+      }
+    };
+    wcal.querySelectorAll(".wcal__nav").forEach(b => b.addEventListener("click", () => {
+      view = new Date(view.getFullYear(), view.getMonth() + +b.dataset.step, 1); render();
+    }));
+    const setPack = p => {
+      pack = p;
+      wcal.querySelectorAll(".wcal__packs button").forEach(b => {
+        const on = b.dataset.p === p; b.classList.toggle("is-on", on); b.setAttribute("aria-checked", on);
+      });
+      update();
+    };
+    wcal.querySelectorAll(".wcal__packs button").forEach(b => b.addEventListener("click", () => setPack(b.dataset.p)));
+    document.querySelectorAll("[data-pick]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault(); setPack(a.dataset.pick);
+      wcal.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+    render(); update();
+  }
+
   /* ---------- נתוני הסרטונים ---------- */
   const V = {
     travel: [["travel-01","Therme Bucharest",40.4],["travel-02","Elounda Orama",14.4],["travel-03","New York Café",14.8],["travel-04","Eurostars Danube",17.2],["travel-05","Bakerist Dubai",37.5],["travel-06","OPA Dubai",46.4],["travel-07","Five Palm Jumeirah",38.2]],
