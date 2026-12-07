@@ -4,24 +4,44 @@
   /* ---------- וואטסאפ: הודעה מוכנה לפי ההקשר ---------- */
   const PHONE = "972549921091";
   const MSG = {
-    general: "היי אביב, ראיתי את האתר שלך 🙌 אשמח לשמוע עוד",
-    travel: "היי אביב, ראיתי את האתר שלך 🙌 אשמח שתעזרי לי לתכנן חופשה",
-    photo: "היי אביב, ראיתי את האתר שלך 🙌 אשמח לשמוע על צילום",
-    ugc: "היי אביב, ראיתי את תיק העבודות שלך 🙌 אני מהמותג ___ ומתעניין/ת בסרטוני UGC. אשמח לשמוע איך זה עובד"
+    general: "היי אביב, הגעתי מהאתר שלך ואשמח לשמוע עוד",
+    travel: "היי אביב, הגעתי מהאתר שלך ואשמח שתעזרי לי לתכנן חופשה",
+    hotel: "היי אביב, יש לי מלון ואשמח לשמוע על תוכן וסרטונים למלון",
+    photo: "היי אביב, הגעתי מהאתר שלך ואשמח לשמוע על צילום",
+    business: "היי אביב, יש לי עסק ואשמח לשמוע על צילום לעסק ולרשתות",
+    wedding: "היי אביב, אנחנו מתחתנים ואשמח לשמוע על צילום לחתונה",
+    ugc: "היי אביב, ראיתי את תיק העבודות שלך. אני מהמותג ___ ואשמח לשמוע על סרטוני UGC"
   };
   const PAGE_MSG = { home: "general", travel: "travel", photo: "photo", ugc: "ugc" };
+  const pageKey = PAGE_MSG[document.body.dataset.page] || "general";
+  const waUrl = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  const live = [];
   document.querySelectorAll("[data-wa]").forEach(a => {
     let k = a.dataset.wa;
-    if (k === "page") k = PAGE_MSG[document.body.dataset.page] || "general";
+    if (k === "page") { k = pageKey; live.push(a); }
     const text = k === "pack"
-      ? `היי אביב, ראיתי באתר את "${a.dataset.pack}" 🙌 אני מהמותג ___ ואשמח לקבל הצעת מחיר`
+      ? `היי אביב, ראיתי באתר את "${a.dataset.pack}". אני מהמותג ___ ואשמח לקבל הצעת מחיר`
       : k === "dest"
-      ? `היי אביב, ראיתי באתר את ההמלצה שלך על ${a.dataset.dest} 🙌 אשמח שתבני לי חופשה לשם`
+      ? `היי אביב, ראיתי באתר את ההמלצה שלך על ${a.dataset.dest}. אשמח שתבני לי חופשה לשם`
       : (MSG[k] || MSG.general);
-    a.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+    a.href = waUrl(text);
     a.target = "_blank";
     a.rel = "noopener";
   });
+  /* הכפתור הצף וכפתורי התפריט: ההודעה משתנה לפי האזור שהלקוח מסתכל עליו */
+  const ctxSecs = [...document.querySelectorAll("[data-ctx]")];
+  if (live.length && ctxSecs.length) {
+    let cur = pageKey;
+    const setCtx = () => {
+      const mid = innerHeight / 2;
+      const hit = new Set();
+      for (const s of ctxSecs) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) hit.add(s.dataset.ctx); }
+      const k = hit.size === 1 ? [...hit][0] : pageKey;
+      if (k !== cur) { cur = k; live.forEach(a => { a.href = waUrl(MSG[k] || MSG.general); }); }
+    };
+    addEventListener("scroll", setCtx, { passive: true });
+    setCtx();
+  }
 
   /* ---------- נתוני הסרטונים ---------- */
   const V = {
