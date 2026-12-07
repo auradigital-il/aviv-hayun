@@ -376,6 +376,7 @@ document.querySelectorAll("[data-car]").forEach(car => {
     const per = Math.max(1, Math.round((track.clientWidth - (innerWidth <= 640 ? innerWidth * .18 : 0)) / Math.abs(step())));
     pages = Math.max(1, cards.length - per + 1);
     dots.innerHTML = "";
+    if (pages > 10) { dots.innerHTML = '<span class="wacar__count" aria-live="polite"></span>'; car.querySelector(".wacar__nav").hidden = false; mark(); return; }
     for (let i = 0; i < pages; i++) {
       const d = document.createElement("button");
       d.className = "wacar__dot"; d.type = "button";
@@ -388,7 +389,8 @@ document.querySelectorAll("[data-car]").forEach(car => {
   };
   const mark = () => {
     idx = Math.min(pages - 1, Math.round(Math.abs(track.scrollLeft) / Math.abs(step())));
-    [...dots.children].forEach((d, i) => { d.classList.toggle("is-on", i === idx); d.setAttribute("aria-current", i === idx ? "true" : "false"); });
+    const cnt = dots.querySelector(".wacar__count"); if (cnt) cnt.textContent = `${idx + 1} / ${pages}`;
+    [...dots.querySelectorAll(".wacar__dot")].forEach((d, i) => { d.classList.toggle("is-on", i === idx); d.setAttribute("aria-current", i === idx ? "true" : "false"); });
     prev.disabled = idx === 0; next.disabled = idx >= pages - 1;
   };
   const go = i => { i = Math.max(0, Math.min(pages - 1, i)); track.scrollTo({ left: dir * i * Math.abs(step()) }); };

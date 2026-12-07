@@ -76,7 +76,7 @@ def build(name):
     for key in ("home", "travel", "photo", "ugc"):
         header = header.replace(f'data-nav="{key}"', f'data-nav="{key}"' + (' aria-current="page"' if key == meta["nav"] else ""))
     html = head + header + '<main id="main">\n' + body + PART("footer")
-    html = html.replace("{{PAGE}}", meta["nav"]).replace("{{BRANDS}}", PART("brands")).replace("{{NEXT}}", next_block(meta["nav"])).replace("{{REVIEWS}}", PART("reviews")).replace("{{GUIDES}}", "".join(card(a) for a in ARTICLES)).replace("{{RELATED}}", related(name))
+    html = html.replace("{{PAGE}}", meta["nav"]).replace("{{BRANDS}}", PART("brands")).replace("{{NEXT}}", next_block(meta["nav"])).replace("{{REVIEWS_TRAVEL}}", PART("reviews-travel")).replace("{{REVIEWS}}", PART("reviews")).replace("{{GUIDES}}", "".join(card(a) for a in ARTICLES)).replace("{{RELATED}}", related(name))
     (ROOT / f"{name}.html").write_text(html, encoding="utf-8")
     print("נבנה:", f"{name}.html")
 

@@ -819,8 +819,9 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 .wacar{position:relative;margin-top:8px}
 .wacar__track{--gap:20px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 2px 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
 .wacar__track::-webkit-scrollbar{display:none}
-.wacar__card{flex:0 0 calc((100% - 2*var(--gap))/3);margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;background:#efe7de;box-shadow:0 22px 46px -30px rgba(91,26,66,.55);border:6px solid #fff}
-.wacar__card img{display:block;width:100%;height:auto;aspect-ratio:1}
+.wacar__card{flex:0 0 calc((100% - 3*var(--gap))/4);margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;background:#1d1a1b;box-shadow:0 22px 46px -30px rgba(91,26,66,.55);border:6px solid #fff}
+.wacar__card img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.wacar__count{direction:ltr;unicode-bidi:isolate;font-size:15px;font-weight:600;color:var(--plum);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
 .wacar__nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
 .wacar__btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--rose);background:#fff;color:var(--plum);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
 .wacar__btn:hover{background:var(--plum);color:#fff}
@@ -830,12 +831,12 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 .wacar__dot{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--rose);opacity:.45;cursor:pointer;transition:width .3s,opacity .3s,background .3s}
 .wacar__dot.is-on{width:26px;opacity:1;background:var(--plum)}
 @media (max-width:900px){
-  .wacar__card{flex-basis:calc((100% - var(--gap))/2)}
+  .wacar__card{flex-basis:calc((100% - 2*var(--gap))/3)}
 }
 @media (max-width:640px){
-  .wacar__track{--gap:12px;padding:6px 9vw 18px;margin-inline:calc(50% - 50vw)}
-  .wacar__card{flex-basis:82vw;border-width:5px;border-radius:18px;scroll-snap-align:center}
-  .wacar__btn{display:none}
+  .wacar__track{--gap:12px;padding:6px 14vw 18px;margin-inline:calc(50% - 50vw)}
+  .wacar__card{flex-basis:72vw;border-width:5px;border-radius:18px;scroll-snap-align:center}
+  .wacar__btn{width:40px;height:40px}
 }
 
 /* קרדיט בתחתית */
