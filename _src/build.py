@@ -10,7 +10,37 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 PART = lambda n: (SRC / "parts" / f"{n}.html").read_text(encoding="utf-8")
 
-PAGES = {"index": "home", "travel": "travel", "photography": "photo", "ugc": "ugc", "accessibility": "a11y"}
+PAGES = {"index": "home", "travel": "travel", "photography": "photo", "ugc": "ugc", "accessibility": "a11y", "guides": "guides"}
+
+BASE = "https://auradigital-il.github.io/aviv-hayun/"
+
+# מאמרים: (קובץ, קטגוריה באנגלית, כותרת לכרטיס, תקציר, תמונה, דקות קריאה)
+ARTICLES = [
+    ("guide-travel-agent", "Travel tips", "סוכנת נסיעות או להזמין לבד? מה באמת יוצא משתלם", "מה סוכנת נסיעות פרטית עושה בשבילכם, כמה זה עולה, ומתי באמת עדיף להזמין לבד.", "assets/img/travel.jpg", 6),
+    ("guide-dubai", "Dubai guide", "חופשה בדובאי: מתי לטוס, איפה לישון ומה לא לפספס", "המדריך שלי לדובאי: העונה הנכונה, האזורים הכי טובים למלון, ורשימת דברים שאני שולחת ללקוחות.", "assets/img/rec-dubai.jpg", 7),
+    ("guide-ugc", "For brands", "מה זה UGC? ככה מותגים מקבלים תוכן שנראה כמו המלצה", "מה זה תוכן UGC, למה הוא עובד יותר טוב מפרסומת רגילה, ואיך עובדים עם יוצרת תוכן.", "assets/video/ugc-05.jpg", 6),
+    ("guide-wedding-content", "Weddings", "צלמת תוכן לחתונה: מה זה, כמה זה עולה ומה לבדוק", "למה כל כך הרבה זוגות לוקחים היום צלמת תוכן, מה מקבלים, ואיך בוחרים חבילה.", "assets/video/weddings-03.jpg", 6),
+]
+for a in ARTICLES:
+    PAGES[a[0]] = "guides"
+
+def card(a):
+    slug, cat, h, teaser, img, mins = a
+    return f'''<a class="gcard reveal" href="{slug}.html"><div class="gcard__img"><img src="{img}" alt="" loading="lazy"></div><div class="gcard__body"><p class="gcard__cat">{cat}</p><h3>{h}</h3><p>{teaser}</p><span class="gcard__go">לקריאה · {mins} דקות<svg class="ic"><use href="#i-arrow"/></svg></span></div></a>'''
+
+def related(cur):
+    cards = "".join(card(a) for a in ARTICLES if a[0] != cur)
+    return f'''<section class="section section--tint">
+  <div class="wrap">
+    <header class="head head--center">
+      <p class="script reveal">Keep reading</p>
+      <h2 class="h2 reveal">עוד מאמרים</h2>
+    </header>
+    <div class="glist glist--3">{cards}</div>
+  </div>
+</section>
+'''
+
 
 SERVICES = [
     ("travel", "travel.html", "Travel", "מתכננים חופשה?", "assets/img/travel.jpg"),
@@ -41,14 +71,23 @@ def build(name):
         (k.strip(), v.strip())
         for k, v in (p.split(":", 1) for p in meta_line.strip()[4:-3].split("|"))
     )
-    head = PART("head").replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["desc"])
+    head = PART("head").replace("{{CANON}}", BASE + ("" if name == "index" else f"{name}.html")).replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["desc"])
     header = PART("header")
     for key in ("home", "travel", "photo", "ugc"):
         header = header.replace(f'data-nav="{key}"', f'data-nav="{key}"' + (' aria-current="page"' if key == meta["nav"] else ""))
     html = head + header + '<main id="main">\n' + body + PART("footer")
-    html = html.replace("{{PAGE}}", meta["nav"]).replace("{{BRANDS}}", PART("brands")).replace("{{NEXT}}", next_block(meta["nav"])).replace("{{REVIEWS}}", PART("reviews"))
+    html = html.replace("{{PAGE}}", meta["nav"]).replace("{{BRANDS}}", PART("brands")).replace("{{NEXT}}", next_block(meta["nav"])).replace("{{REVIEWS}}", PART("reviews")).replace("{{GUIDES}}", "".join(card(a) for a in ARTICLES)).replace("{{RELATED}}", related(name))
     (ROOT / f"{name}.html").write_text(html, encoding="utf-8")
     print("נבנה:", f"{name}.html")
 
 for n in PAGES:
     build(n)
+
+# מפת אתר לגוגל
+urls = ["" if n == "index" else f"{n}.html" for n in PAGES]
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>2026-12-07</lastmod></url>\n" for u in urls)
+    + "</urlset>\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
+print("נבנו: sitemap.xml, robots.txt")

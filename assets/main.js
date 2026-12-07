@@ -164,7 +164,7 @@
     fbq("init", PIXEL); fbq("track", "PageView");
   }
   document.addEventListener("click", e => {
-    const a = e.target.closest('a[href*="wa.me/"]');
+    const a = e.target.closest('a[href*="wa.me/972549921091"]');
     if (!a) return;
     const where = a.closest("[data-ctx]")?.dataset.ctx || a.dataset.wa || document.body.dataset.page;
     const label = a.dataset.pack || a.dataset.dest || (a.classList.contains("fab") ? "כפתור צף" : a.classList.contains("wcal__go") ? "לוח שנה" : a.textContent.trim().slice(0, 40));
@@ -367,23 +367,35 @@
 /* ---------- קרוסלת המלצות ---------- */
 document.querySelectorAll("[data-car]").forEach(car => {
   const track = car.querySelector(".wacar__track"), cards = [...track.children];
-  const count = car.querySelector(".wacar__count");
+  const dots = car.querySelector(".wacar__dots");
   const prev = car.querySelector('[data-dir="prev"]'), next = car.querySelector('[data-dir="next"]');
-  let idx = 0;
-  const mark = () => {
-    const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
-    let best = 0, bd = Infinity;
-    cards.forEach((c, i) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
-    idx = best;
-    cards.forEach((c, i) => c.classList.toggle("is-on", i === idx));
-    count.textContent = `${idx + 1} / ${cards.length}`;
-    prev.disabled = idx === 0; next.disabled = idx === cards.length - 1;
+  const dir = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+  let idx = 0, pages = 1;
+  const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : cards[0].offsetWidth;
+  const build = () => {
+    const per = Math.max(1, Math.round((track.clientWidth - (innerWidth <= 640 ? innerWidth * .18 : 0)) / Math.abs(step())));
+    pages = Math.max(1, cards.length - per + 1);
+    dots.innerHTML = "";
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement("button");
+      d.className = "wacar__dot"; d.type = "button";
+      d.setAttribute("aria-label", `המלצה ${i + 1} מתוך ${pages}`);
+      d.addEventListener("click", () => go(i));
+      dots.appendChild(d);
+    }
+    car.querySelector(".wacar__nav").hidden = pages < 2;
+    mark();
   };
-  const go = i => { const c = cards[Math.max(0, Math.min(cards.length - 1, i))]; track.scrollTo({ left: track.scrollLeft + (c.getBoundingClientRect().left + c.offsetWidth / 2) - (track.getBoundingClientRect().left + track.clientWidth / 2) }); };
+  const mark = () => {
+    idx = Math.min(pages - 1, Math.round(Math.abs(track.scrollLeft) / Math.abs(step())));
+    [...dots.children].forEach((d, i) => { d.classList.toggle("is-on", i === idx); d.setAttribute("aria-current", i === idx ? "true" : "false"); });
+    prev.disabled = idx === 0; next.disabled = idx >= pages - 1;
+  };
+  const go = i => { i = Math.max(0, Math.min(pages - 1, i)); track.scrollTo({ left: dir * i * Math.abs(step()) }); };
   prev.addEventListener("click", () => go(idx - 1));
   next.addEventListener("click", () => go(idx + 1));
   track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(idx + 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(idx - 1); } });
   let t; track.addEventListener("scroll", () => { cancelAnimationFrame(t); t = requestAnimationFrame(mark); }, { passive: true });
-  addEventListener("resize", mark);
-  mark();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  build();
 });

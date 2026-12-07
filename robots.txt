@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://auradigital-il.github.io/aviv-hayun/sitemap.xml
