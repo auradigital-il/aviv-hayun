@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 PART = lambda n: (SRC / "parts" / f"{n}.html").read_text(encoding="utf-8")
 
-PAGES = {"index": "home", "travel": "travel", "photography": "photo", "ugc": "ugc", "accessibility": "a11y", "guides": "guides"}
+PAGES = {"index": "home", "travel": "travel", "photography": "photo", "ugc": "ugc", "accessibility": "a11y", "terms": "legal", "privacy": "legal", "guides": "guides"}
 
 BASE = "https://auradigital-il.github.io/aviv-hayun/"
 
