@@ -814,3 +814,21 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 .marquee i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rose);opacity:.7;font-size:0}
 .why__ic{font-family:var(--serif-en);font-size:17px;letter-spacing:.02em}
 .wcal__go[hidden],.wcal__pick[hidden]{display:none!important}
+
+/* ---------- קרוסלת המלצות מוואטסאפ ---------- */
+.wacar{position:relative;margin-top:8px}
+.wacar__track{display:flex;align-items:center;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px max(4px,calc((100% - 380px)/2)) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.wacar__track::-webkit-scrollbar{display:none}
+.wacar__card{flex:0 0 380px;margin:0;scroll-snap-align:center;border-radius:22px;overflow:hidden;background:#efe7de;box-shadow:0 22px 46px -30px rgba(91,26,66,.55);border:6px solid #fff;transition:transform .4s,opacity .4s;opacity:.55;transform:scale(.94)}
+.wacar__card.is-on{opacity:1;transform:none}
+.wacar__card img{display:block;width:100%;height:auto}
+.wacar__nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
+.wacar__btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--rose);background:#fff;color:var(--plum);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.wacar__btn:hover{background:var(--plum);color:#fff}
+.wacar__btn[data-dir="prev"] .ic{transform:scaleX(-1)}
+.wacar__btn:disabled{opacity:.35;cursor:default;background:#fff;color:var(--plum)}
+.wacar__count{font-family:var(--serif-en);font-size:18px;color:var(--plum-2);min-width:48px;text-align:center;direction:ltr}
+@media (max-width:640px){
+  .wacar__track{gap:12px;padding:6px 11vw 18px;margin-inline:calc(50% - 50vw)}
+  .wacar__card{flex-basis:78vw;border-width:5px;border-radius:18px}
+}

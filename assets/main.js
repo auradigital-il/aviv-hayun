@@ -363,3 +363,27 @@
 
   document.getElementById("yr").textContent = new Date().getFullYear();
 })();
+
+/* ---------- קרוסלת המלצות ---------- */
+document.querySelectorAll("[data-car]").forEach(car => {
+  const track = car.querySelector(".wacar__track"), cards = [...track.children];
+  const count = car.querySelector(".wacar__count");
+  const prev = car.querySelector('[data-dir="prev"]'), next = car.querySelector('[data-dir="next"]');
+  let idx = 0;
+  const mark = () => {
+    const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    cards.forEach((c, i) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    idx = best;
+    cards.forEach((c, i) => c.classList.toggle("is-on", i === idx));
+    count.textContent = `${idx + 1} / ${cards.length}`;
+    prev.disabled = idx === 0; next.disabled = idx === cards.length - 1;
+  };
+  const go = i => { const c = cards[Math.max(0, Math.min(cards.length - 1, i))]; track.scrollTo({ left: track.scrollLeft + (c.getBoundingClientRect().left + c.offsetWidth / 2) - (track.getBoundingClientRect().left + track.clientWidth / 2) }); };
+  prev.addEventListener("click", () => go(idx - 1));
+  next.addEventListener("click", () => go(idx + 1));
+  track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(idx + 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(idx - 1); } });
+  let t; track.addEventListener("scroll", () => { cancelAnimationFrame(t); t = requestAnimationFrame(mark); }, { passive: true });
+  addEventListener("resize", mark);
+  mark();
+});
