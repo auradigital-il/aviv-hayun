@@ -995,5 +995,5 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 .hero__card-tag{background:var(--plum);color:#fff;box-shadow:0 6px 16px -6px rgba(43,18,34,.6)}
 .door__en,.next__txt em{display:inline-block;align-self:flex-start;background:var(--plum);color:#fff!important;font-size:17px!important;line-height:1;padding:7px 14px 8px;border-radius:99px;margin:0 0 10px;box-shadow:0 6px 16px -6px rgba(43,18,34,.55)}
 .door__en{width:max-content}
-img[src$="photo-door.jpg"]{object-position:50% 28%}
+img[src$="photo-door.jpg"]{object-position:50% 50%}
 @media (max-width:640px){.door__en,.next__txt em{font-size:15px!important;padding:6px 12px 7px;margin-bottom:8px}}
