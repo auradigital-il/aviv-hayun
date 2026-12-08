@@ -982,3 +982,11 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
   .marquee--logos img[src$="whitewolf.png"]{height:33px!important}
   .marquee--logos img[src$="valley.png"]{height:42px!important}
 }
+
+/* בטלפון: כפתור הנגישות כלשונית קטנה בצד, כדי שלא יסתיר כפתורים וטקסט */
+@media (max-width:640px){
+  .a11y-btn{left:0;bottom:auto!important;top:62%;width:32px;height:40px;border-radius:0 12px 12px 0;box-shadow:0 6px 18px -8px rgba(91,26,66,.55),0 0 0 1px var(--line)}
+  .a11y-btn .ic{width:19px;height:19px}
+  .a11y-btn:hover,.a11y-btn[aria-expanded="true"]{transform:none}
+  .fab{width:46px;height:46px;bottom:16px;left:14px}
+}

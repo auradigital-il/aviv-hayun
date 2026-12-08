@@ -313,10 +313,10 @@
     const y = scrollY;
     nav.classList.toggle("is-scrolled", y > 30);
     const cTop = contact.getBoundingClientRect().top;
-    fab.classList.toggle("is-on", y > innerHeight * .8 && cTop > innerHeight * .6);
+    fab.classList.toggle("is-on", y > innerHeight * .8 && cTop > innerHeight * .95);
     /* כפתור הנגישות עולה מעל התחתית כדי לא להסתיר את הקישורים */
     const ab = document.getElementById("a11yBtn"), ft = document.querySelector(".foot");
-    if (ab && ft) {
+    if (ab && ft && innerWidth > 640) {
       const lift = innerHeight - ft.getBoundingClientRect().top + 16;
       ab.style.bottom = lift > 80 ? `${lift}px` : "";
     }
