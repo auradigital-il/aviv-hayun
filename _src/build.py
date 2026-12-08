@@ -47,7 +47,7 @@ def related(cur):
 
 SERVICES = [
     ("travel", "travel.html", "Travel", "מתכננים חופשה?", "assets/img/travel.jpg"),
-    ("photo", "photography.html", "Photography", "צריכים צילום?", "assets/img/social.jpg"),
+    ("photo", "photography.html", "Photography", "צריכים צילום?", "assets/img/photo-door.jpg"),
     ("ugc", "ugc.html", "UGC", "יש לכם מותג?", "assets/video/ugc-05.jpg"),
 ]
 
