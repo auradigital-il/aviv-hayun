@@ -965,3 +965,20 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 .about--page{padding-top:clamp(120px,12vw,160px)}
 .about--page .crumbs{margin-bottom:10px}
 .about__text .btn{margin-top:22px}
+
+/* פס המותגים בטלפון: לוגואים קטנים ואחידים, 3 בכל רגע, פחות רווח מתחת */
+@media (max-width:640px){
+  .brands{padding-bottom:34px}
+  .marquee--logos{padding:18px 0}
+  .marquee--logos .marquee__track{gap:30px}
+  .marquee--logos img{transform:none}
+  .marquee--logos img[src$="mac.png"]{height:14px!important}
+  .marquee--logos img[src$="labello.png"]{height:23px!important}
+  .marquee--logos img[src$="fre.png"]{height:32px!important}
+  .marquee--logos img[src$="cattleya.png"]{height:22px!important}
+  .marquee--logos img[src$="botany.png"]{height:31px!important}
+  .marquee--logos img[src$="karinat.png"]{height:18px!important}
+  .marquee--logos img[src$="togo.png"]{height:21px!important}
+  .marquee--logos img[src$="whitewolf.png"]{height:33px!important}
+  .marquee--logos img[src$="valley.png"]{height:42px!important}
+}
