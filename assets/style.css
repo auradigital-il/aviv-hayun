@@ -960,3 +960,8 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
   .nav__inner{position:relative}
   .nav__logo{position:absolute;left:50%;transform:translateX(-50%);margin:0}
 }
+
+/* דף עליי */
+.about--page{padding-top:clamp(120px,12vw,160px)}
+.about--page .crumbs{margin-bottom:10px}
+.about__text .btn{margin-top:22px}

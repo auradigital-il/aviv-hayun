@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 PART = lambda n: (SRC / "parts" / f"{n}.html").read_text(encoding="utf-8")
 
-PAGES = {"index": "home", "travel": "travel", "photography": "photo", "ugc": "ugc", "accessibility": "a11y", "terms": "legal", "privacy": "legal", "guides": "guides"}
+PAGES = {"index": "home", "travel": "travel", "photography": "photo", "ugc": "ugc", "accessibility": "a11y", "about": "about", "terms": "legal", "privacy": "legal", "guides": "guides"}
 
 BASE = "https://auradigital-il.github.io/aviv-hayun/"
 
@@ -19,6 +19,9 @@ ARTICLES = [
     ("guide-travel-agent", "Travel tips", "סוכנת נסיעות או להזמין לבד? מה באמת יוצא משתלם", "מה סוכנת נסיעות פרטית עושה בשבילכם, כמה זה עולה, ומתי באמת עדיף להזמין לבד.", "assets/img/travel.jpg", 6),
     ("guide-dubai", "Dubai guide", "חופשה בדובאי: מתי לטוס, איפה לישון ומה לא לפספס", "המדריך שלי לדובאי: העונה הנכונה, האזורים הכי טובים למלון, ורשימת דברים שאני שולחת ללקוחות.", "assets/img/rec-dubai.jpg", 7),
     ("guide-ugc", "For brands", "מה זה UGC? ככה מותגים מקבלים תוכן שנראה כמו המלצה", "מה זה תוכן UGC, למה הוא עובד יותר טוב מפרסומת רגילה, ואיך עובדים עם יוצרת תוכן.", "assets/video/ugc-05.jpg", 6),
+    ("guide-crete", "Crete guide", "חופשה בכרתים: מתי לטוס, איזה אזור לבחור ומה לא לפספס", "אלונדה, חאניה או רתימנו? איך בוחרים אזור, אילו חופים חובה לראות וכמה ימים צריך.", "assets/img/rec-crete.jpg", 7),
+    ("guide-budapest", "Budapest guide", "סופ\"ש בבודפשט: איפה לישון, מה לעשות ומתי לטוס", "באיזה רובע לישון, המרחצאות, שייט על הדנובה ומה עוד שווה בסופ\"ש אחד.", "assets/img/rec-budapest.jpg", 6),
+    ("guide-business-content", "For businesses", "צילום תוכן לעסק: איך מתכוננים ומה מקבלים", "איך מכינים את העסק ליום צילום, אילו סרטונים עובדים ומה מקבלים בסוף.", "assets/video/business-01.jpg", 6),
     ("guide-wedding-content", "Weddings", "צלמת תוכן לחתונה: מה זה, כמה זה עולה ומה לבדוק", "למה כל כך הרבה זוגות לוקחים היום צלמת תוכן, מה מקבלים, ואיך בוחרים חבילה.", "assets/video/weddings-03.jpg", 6),
 ]
 for a in ARTICLES:
@@ -73,7 +76,7 @@ def build(name):
     )
     head = PART("head").replace("{{CANON}}", BASE + ("" if name == "index" else f"{name}.html")).replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["desc"])
     header = PART("header")
-    for key in ("home", "travel", "photo", "ugc"):
+    for key in ("home", "travel", "photo", "ugc", "about"):
         header = header.replace(f'data-nav="{key}"', f'data-nav="{key}"' + (' aria-current="page"' if key == meta["nav"] else ""))
     html = head + header + '<main id="main">\n' + body + PART("footer")
     html = html.replace("{{PAGE}}", meta["nav"]).replace("{{BRANDS}}", PART("brands")).replace("{{NEXT}}", next_block(meta["nav"])).replace("{{REVIEWS_TRAVEL}}", PART("reviews-travel")).replace("{{REVIEWS_WEDDING}}", PART("reviews-wedding")).replace("{{REVIEWS}}", PART("reviews")).replace("{{GUIDES}}", "".join(card(a) for a in ARTICLES)).replace("{{RELATED}}", related(name))
