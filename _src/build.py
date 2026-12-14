@@ -12,7 +12,7 @@ PART = lambda n: (SRC / "parts" / f"{n}.html").read_text(encoding="utf-8")
 
 PAGES = {"index": "home", "travel": "travel", "photography": "photo", "ugc": "ugc", "accessibility": "a11y", "about": "about", "terms": "legal", "privacy": "legal", "guides": "guides"}
 
-BASE = "https://auradigital-il.github.io/aviv-hayun/"
+BASE = "https://avivhayun.co.il/"
 
 # מאמרים: (קובץ, קטגוריה באנגלית, כותרת לכרטיס, תקציר, תמונה, דקות קריאה)
 ARTICLES = [
