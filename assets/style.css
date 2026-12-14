@@ -998,3 +998,11 @@ body[data-page="ugc"] .nav:not(.is-scrolled) .nav__logo .nav__name span{color:va
 img[src$="photo-door.jpg"]{object-position:50% 50%}
 @media (max-width:900px){img[src$="photo-door.jpg"]{object-position:91% 50%}}
 @media (max-width:640px){.door__en,.next__txt em{font-size:15px!important;padding:6px 12px 7px;margin-bottom:8px}}
+/* גלים בין החלקים, כמו באתר המפות: גל בצבע של החלק הקודם + גל שקוף מאחוריו */
+:root{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V48C1330 80 1190 96 1010 76C820 54 700 16 520 26C330 36 170 90 0 66Z'/%3E%3C/svg%3E");
+  --wave2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V70C1290 98 1140 66 960 52C760 36 620 80 430 86C260 92 130 56 0 84Z'/%3E%3C/svg%3E")}
+.wv{position:relative;--wh:clamp(34px,5.5vw,90px);padding-top:calc(var(--pt0,0px) + var(--wh)*.7)!important}
+.wv::before,.wv::after{content:"";position:absolute;top:-1px;inset-inline:0;height:var(--wh);background:var(--prev);pointer-events:none;z-index:2;
+  -webkit-mask:var(--wave) 0 0/100% 100% no-repeat;mask:var(--wave) 0 0/100% 100% no-repeat}
+.wv::after{z-index:1;opacity:.38;height:calc(var(--wh) * 1.35);-webkit-mask-image:var(--wave2);mask-image:var(--wave2)}
+.wv.flip::before,.wv.flip::after{transform:scaleX(-1)}

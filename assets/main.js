@@ -407,3 +407,23 @@ document.querySelectorAll("[data-car]").forEach(car => {
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 150); });
   build();
 });
+
+/* גלים בין חלקים בצבע שונה (כמו באתר המפות) */
+(function(){
+  const bodyBg = getComputedStyle(document.body).backgroundColor;
+  const edge = (el, last) => {
+    const cs = getComputedStyle(el), c = cs.backgroundColor, img = cs.backgroundImage;
+    if (img.startsWith("linear-gradient")) { const m = img.match(/rgba?\([^)]*\)/g); if (m) return last ? m[m.length - 1] : m[0]; }
+    return (c === "rgba(0, 0, 0, 0)" || c === "transparent") ? bodyBg : c;
+  };
+  const blocks = [...document.querySelectorAll("main > *")].filter(el => el.offsetHeight > 0);
+  let flip = false;
+  blocks.forEach((el, i) => {
+    if (!i || el.tagName !== "SECTION") return;
+    const pc = edge(blocks[i - 1], true), cc = edge(el, false);
+    if (pc === cc) return;
+    el.style.setProperty("--pt0", getComputedStyle(el).paddingTop);
+    el.style.setProperty("--prev", pc);
+    el.classList.add("wv"); if (flip) el.classList.add("flip"); flip = !flip;
+  });
+})();
