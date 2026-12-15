@@ -1009,3 +1009,18 @@ img[src$="photo-door.jpg"]{object-position:50% 50%}
 
 /* כפתורי הקפיצה לא נחתכים בגל של החלק שאחריהם */
 .jump{z-index:3;margin-bottom:clamp(28px,4vw,44px)}
+
+/* רווחים מצומצמים בין החלקים (15.12.2026): פחות אוויר ריק, עדיין לא צפוף */
+.section{padding:clamp(60px,7.5vw,108px) 0}
+.brands{padding:clamp(60px,7.5vw,108px) 0 clamp(64px,7.5vw,108px)}
+.contact{padding-top:clamp(68px,7.5vw,108px)}
+.phero{padding-bottom:clamp(52px,6.5vw,88px)}
+.head{margin-bottom:clamp(28px,3.6vw,46px)}
+.wv{padding-top:calc(var(--pt0,0px) + var(--wh)*.45)!important}
+@media (max-width:640px){
+  .section{padding:50px 0}
+  .head{margin-bottom:24px}
+  .brands{padding:46px 0 52px}
+  .contact{padding-top:54px}
+  .phero{padding-bottom:44px}
+}
