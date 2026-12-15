@@ -23,6 +23,9 @@ ARTICLES = [
     ("guide-budapest", "Budapest guide", "סופ\"ש בבודפשט: איפה לישון, מה לעשות ומתי לטוס", "באיזה רובע לישון, המרחצאות, שייט על הדנובה ומה עוד שווה בסופ\"ש אחד.", "assets/img/rec-budapest.jpg", 6),
     ("guide-business-content", "For businesses", "צילום תוכן לעסק: איך מתכוננים ומה מקבלים", "איך מכינים את העסק ליום צילום, אילו סרטונים עובדים ומה מקבלים בסוף.", "assets/video/business-01.jpg", 6),
     ("guide-wedding-content", "Weddings", "צלמת תוכן לחתונה: מה זה, כמה זה עולה ומה לבדוק", "למה כל כך הרבה זוגות לוקחים היום צלמת תוכן, מה מקבלים, ואיך בוחרים חבילה.", "assets/video/weddings-03.jpg", 6),
+    ("guide-bucharest", "Bucharest guide", "חופשה בבוקרשט: מה לעשות, איפה לבלות ומתי לטוס", "הספא הענק Therme, העיר העתיקה, חיי הלילה וכמה לילות צריך.", "assets/img/rec-bucharest.jpg", 6),
+    ("guide-choose-hotel", "Travel tips", "איך בוחרים מלון בחו\"ל: 8 דברים לבדוק לפני שמזמינים", "מיקום, ביקורות, מה כלול במחיר ולמי המלון באמת מתאים.", "assets/img/rec-dubai.jpg", 5),
+    ("guide-save-vacation", "Travel tips", "איך חוסכים בחופשה בחו\"ל: 9 טיפים מסוכנת נסיעות", "מתי לטוס, מה לבדוק בכרטיס, איפה לישון ועל מה לא לחסוך.", "assets/img/social.jpg", 5),
 ]
 for a in ARTICLES:
     PAGES[a[0]] = "guides"
@@ -32,7 +35,7 @@ def card(a):
     return f'''<a class="gcard reveal" href="{slug}.html"><div class="gcard__img"><img src="{img}" alt="" loading="lazy"></div><div class="gcard__body"><p class="gcard__cat">{cat}</p><h3>{h}</h3><p>{teaser}</p><span class="gcard__go">לקריאה · {mins} דקות<svg class="ic"><use href="#i-arrow"/></svg></span></div></a>'''
 
 def related(cur):
-    cards = "".join(card(a) for a in ARTICLES if a[0] != cur)
+    cards = "".join(card(a) for a in [x for x in ARTICLES if x[0] != cur][-3:])
     return f'''<section class="section section--tint">
   <div class="wrap">
     <header class="head head--center">
@@ -74,7 +77,7 @@ def build(name):
         (k.strip(), v.strip())
         for k, v in (p.split(":", 1) for p in meta_line.strip()[4:-3].split("|"))
     )
-    head = PART("head").replace("{{CANON}}", BASE + ("" if name == "index" else f"{name}.html")).replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["desc"])
+    head = PART("head").replace("{{CANON}}", BASE + ("" if name == "index" else name)).replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["desc"])
     header = PART("header")
     for key in ("home", "travel", "photo", "ugc", "about"):
         header = header.replace(f'data-nav="{key}"', f'data-nav="{key}"' + (' aria-current="page"' if key == meta["nav"] else ""))
@@ -87,10 +90,10 @@ for n in PAGES:
     build(n)
 
 # מפת אתר לגוגל
-urls = ["" if n == "index" else f"{n}.html" for n in PAGES]
+urls = ["" if n == "index" else n for n in PAGES]
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>2026-12-07</lastmod></url>\n" for u in urls)
+    + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>2026-12-15</lastmod></url>\n" for u in urls)
     + "</urlset>\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 print("נבנו: sitemap.xml, robots.txt")
