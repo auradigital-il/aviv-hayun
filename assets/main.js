@@ -173,7 +173,10 @@
   }, true);
 
   /* ---------- נתוני הסרטונים ---------- */
-  const V = {
+  /* ממשק הניהול יכול להחליף את הרשימה (window.__AV_V) */
+  const vsrc = id => id[0] === "/" ? id : `assets/video/${id}.mp4`;
+  const vpost = id => id[0] === "/" ? id + "-p" : `assets/video/${id}.jpg`;
+  const V = window.__AV_V || {
     travel: [["travel-01","Therme Bucharest",40.4],["travel-02","Elounda Orama",14.4],["travel-03","New York Café",14.8],["travel-04","Eurostars Danube",17.2],["travel-05","Bakerist Dubai",37.5],["travel-06","OPA Dubai",46.4],["travel-07","Five Palm Jumeirah",38.2]],
     hotels: [["hotels-01","מלון אלמרה",42.0],["hotels-02","מלון אילנד",40.0],["hotels-03","מלון אינדיגו",58.9]],
     business: [["business-01","",12.9],["business-02","",20.2],["business-03","",12.8],["business-04","",52.7],["business-05","",24.2],["business-06","",18.1],["business-07","",30.8],["business-08","",38.2],["business-09","",17.7],["business-10","",63.3]],
@@ -195,7 +198,7 @@
     b.dataset.play = v[0];
     b.setAttribute("aria-label", v[1] ? `צפייה בסרטון: ${v[1]}` : "צפייה בסרטון");
     b.innerHTML =
-      `<img src="assets/video/${v[0]}.jpg" alt="" loading="lazy" decoding="async">` +
+      `<img src="${vpost(v[0])}" alt="" loading="lazy" decoding="async">` +
       `<span class="play"><svg class="ic"><use href="#i-play"/></svg></span>` +
       `<span class="reel__meta"><span class="reel__cap${isEn(v[1]) ? " en" : ""}">${v[1] || ""}</span><span class="reel__dur">${fmt(v[2])}</span></span>`;
     if (canHover) {
@@ -204,7 +207,7 @@
         if (!vid) {
           vid = document.createElement("video");
           vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "auto";
-          vid.src = `assets/video/${v[0]}.mp4`;
+          vid.src = vsrc(v[0]);
           b.insertBefore(vid, b.children[1]);
         }
         vid.currentTime = 0;
@@ -251,10 +254,10 @@
   const lb = document.getElementById("lb"), lbv = document.getElementById("lbv"), lbc = document.getElementById("lbc");
   let cur = null, lastFocus = null;
   function open(id) {
-    const v = byId[id]; if (!v) return;
+    const v = byId[id] || (id[0] === "/" ? { id, cap: "", g: null } : null); if (!v) return;
     cur = v;
-    lbv.src = `assets/video/${id}.mp4`;
-    lbv.poster = `assets/video/${id}.jpg`;
+    lbv.src = vsrc(id);
+    lbv.poster = vpost(id);
     lbc.textContent = v.cap || "";
     if (lb.hidden) { lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb__close").focus(); }
     lbv.muted = false;
@@ -266,7 +269,7 @@
     if (lastFocus) lastFocus.focus();
   }
   function step(d) {
-    if (!cur) return;
+    if (!cur || !cur.g) return close();
     const list = V[cur.g];
     open(list[(cur.i + d + list.length) % list.length][0]);
   }
