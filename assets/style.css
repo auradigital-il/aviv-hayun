@@ -1006,3 +1006,6 @@ img[src$="photo-door.jpg"]{object-position:50% 50%}
   -webkit-mask:var(--wave) 0 0/100% 100% no-repeat;mask:var(--wave) 0 0/100% 100% no-repeat}
 .wv::after{z-index:1;opacity:.38;height:calc(var(--wh) * 1.35);-webkit-mask-image:var(--wave2);mask-image:var(--wave2)}
 .wv.flip::before,.wv.flip::after{transform:scaleX(-1)}
+
+/* כפתורי הקפיצה לא נחתכים בגל של החלק שאחריהם */
+.jump{z-index:3;margin-bottom:clamp(28px,4vw,44px)}
